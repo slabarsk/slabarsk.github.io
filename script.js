@@ -130,8 +130,8 @@
   "form.email": "E-posta adresiniz",
   "form.subject": "Konu nedir?",
   "form.message": "Mesajınız",
-  "form.submit": "Birlikte konuşalım",
-  "form.note": "E-posta uygulamanızda bir taslak açar. Kontrol edip oradan gönderebilirsiniz.",
+  "form.submit": "Mesajı gönder",
+  "form.note": "Mesajınız doğrudan e-posta kutuma gelir.",
   "footer.top": "Başa dön",
   "mini.greeting": "Aklınızda bir şey mi var?",
   "mini.here": "Ben buradayım.",
@@ -152,7 +152,9 @@
   "preview.watch": "YouTube’da izle",
   "contact.copied": "E-posta adresi kopyalandı.",
   "contact.copyFailed": "Kopyalama kullanılamıyor. Yukarıdaki e-posta adresini seçip kopyalayabilirsiniz.",
-  "form.ready": "E-posta taslağınız açılıyor. Uygulama açılmazsa soldaki e-posta bağlantısını kullanabilirsiniz.",
+  "form.sent": "Mesajınız gönderildi.",
+  "form.sending": "Gönderiliyor…",
+  "form.error": "Gönderim doğrulanamadı. Tekrar deneyebilir veya e-posta adresimden bana ulaşabilirsiniz.",
   "meta.title": "Sıla Barışık — Yazılım Mühendisi",
   "meta.description": "Sıla Barışık — frontend geliştirme, kullanıcı odaklı tasarım ve yapay zekâ destekli ürünler üzerine çalışan yazılım mühendisi. İzmir, Türkiye."
 }, en: {} };
@@ -189,7 +191,9 @@
     'menu.close': 'Close navigation',
     'contact.copied': 'Email address copied.',
     'contact.copyFailed': 'Copy is unavailable. You can select and copy the email address above.',
-    'form.ready': 'Opening your email draft. If your email app does not open, use the email link on this page.',
+    'form.sent': 'Message sent.',
+    'form.sending': 'Sending…',
+    'form.error': 'Could not confirm sending. Try again or use my email address.',
     'meta.title': document.title,
     'meta.description': document.querySelector('meta[name="description"]').content
   });
@@ -307,7 +311,7 @@
   });
 
   document.querySelector('.contact-form').hidden = false;
-  document.querySelector('.contact-form').addEventListener('submit', event => {
+  document.querySelector('.contact-form').addEventListener('submit', async event => {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
@@ -322,11 +326,24 @@
       field.reportValidity();
       return;
     }
-    const body = `${message}\n\n${name}\n${email}`;
-    const draftUrl = `mailto:silabarisik@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    formStatus.textContent = translate('form.ready');
-    // Opens a compose window; no message is sent by this website.
-    window.location.href = draftUrl;
+    const button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    formStatus.textContent = translate('form.sending');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+      if (response.status !== 204) throw new Error('Send failed');
+      if ([...data].every(([key, value]) => form.elements[key].value === value)) form.reset();
+      formStatus.textContent = translate('form.sent');
+    } catch {
+      formStatus.textContent = translate('form.error');
+    } finally {
+      button.disabled = false;
+    }
   });
   document.querySelector('.contact-form').addEventListener('input', event => {
     event.target.setCustomValidity('');
