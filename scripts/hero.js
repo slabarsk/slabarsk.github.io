@@ -6,7 +6,6 @@
   const copy = intro.querySelector('.hero-copy');
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('.menu-toggle');
-  const toggle = intro.querySelector('.motion-toggle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(width >= 961px) and (aspect-ratio > 1/1)');
   const canvas = document.createElement('canvas');
@@ -19,7 +18,6 @@
   const poster = new Image();
   poster.src = video.poster;
 
-  let paused = false;
   let pending = false;
   let playing = false;
   let captured = false;
@@ -90,7 +88,7 @@
 
   function render() {
     pending = false;
-    const motion = !reducedMotion.matches && !paused;
+    const motion = !reducedMotion.matches;
     const pin = Boolean(motion && context && frame && desktop.matches && stage.offsetHeight <= innerHeight + 1);
     intro.classList.toggle('is-pinned', pin);
     const bounds = intro.getBoundingClientRect();
@@ -107,7 +105,6 @@
     const fade = breaking ? clamp(1 - progress * 4) : 1;
     copy.style.opacity = fade;
     copy.inert = fade === 0;
-    toggle.hidden = reducedMotion.matches || (fade === 0 && document.activeElement !== toggle);
 
     const clear = breaking ? progress < .22 : bounds.top >= -16;
     header.classList.toggle('is-clear', desktop.matches && clear && menu.getAttribute('aria-expanded') !== 'true');
@@ -120,21 +117,6 @@
     requestAnimationFrame(render);
   }
 
-  // Keep the label in the active language after a language switch or playback change.
-  const labels = {
-    en: ['Pause background animation', 'Play background animation'],
-    tr: ['Arka plan animasyonunu duraklat', 'Arka plan animasyonunu oynat']
-  };
-  function updateLabel() {
-    toggle.textContent = labels[document.documentElement.lang][Number(paused)];
-  }
-
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    updateLabel();
-    schedule();
-  });
-  new MutationObserver(updateLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
   new MutationObserver(schedule).observe(menu, { attributeFilter: ['aria-expanded'] });
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', () => {

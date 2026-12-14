@@ -33,18 +33,6 @@
 .intro .hero-subtitle, .intro .hero-description { max-width: min(29rem, 46vw); }
 .intro .hero-description, .intro .hero-socials, .intro .hero-socials a:hover { color: #fff; }
 .hero-socials { margin-top: 26px; }
-.motion-toggle {
-  position: absolute;
-  right: max(18px, 4vw);
-  bottom: 16px;
-  min-height: 44px;
-  border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 4px;
-  padding: 8px 12px;
-  background: #2d251f;
-  color: #fff;
-  font-size: 12px;
-}
 .intro :focus-visible, .site-header.is-clear :focus-visible { outline-color: #fff; }
 .site-header { transition: background-color .25s, border-color .25s; }
 .site-header.is-clear { background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
@@ -198,5 +186,5 @@
   .intro .hero-copy { padding-block: 0 20px; opacity: 1 !important; }
   .intro h1 { font-size: 24pt; }
   .intro .hero-description { color: var(--muted); }
-  .intro-art, .motion-toggle, .mini { display: none !important; }
+  .intro-art, .mini { display: none !important; }
 }
