@@ -6,6 +6,8 @@
   const greeting = [...bubble.children];
   const close = mini.querySelector('.mini-close');
   const intro = document.querySelector('.intro');
+  const stage = intro.querySelector('.intro-stage');
+  const header = document.querySelector('.site-header');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
   const { signal } = listeners;
@@ -170,8 +172,13 @@
   function refresh() {
     visibilityFrame = 0;
     clearTimeout(visibilityTimeout);
-    const belowHero = intro.getBoundingClientRect().bottom < innerHeight * .9;
-    if (!belowHero || document.hidden) {
+    const heroEnd = intro.classList.contains('is-pinned') ? stage.offsetHeight : header.offsetHeight;
+    if (intro.getBoundingClientRect().bottom > heroEnd + 1) {
+      hideMini();
+      nextAppearanceAt = 0;
+      return;
+    }
+    if (document.hidden) {
       hideMini();
       return;
     }
