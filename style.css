@@ -142,6 +142,7 @@ h1 { font-size: clamp(56px, 5.5vw, 78px); letter-spacing: -.055em; font-weight: 
 .volunteer-content h3 { font-size: 23px; }
 .volunteer-role { font-size: 12px; color: #58705e; margin-top: 7px; }
 .volunteer-content > p:not(.entry-date,.volunteer-role) { margin-top: 15px; font-size: 12px; color: var(--muted); line-height: 1.85; max-width: 475px; }
+.volunteer-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .volunteer-content .text-link { margin-top: 13px; color: var(--green); }
 .community-strip { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 15px; margin-top: 48px; }
 .community-strip > img { height: 175px; width: 100%; object-fit: cover; border-radius: 3px; }

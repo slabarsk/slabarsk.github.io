@@ -117,6 +117,7 @@
   "volunteering.piDescription": "Pixel ekibiyle etkinlikler düzenliyor; derneğin ve diğer gençlik derneklerinin web sitelerini yönetmek için WebMaster ekibine katkı sunuyorum.",
   "volunteering.seminar": "EĞİTİM VE TOPLULUK",
   "volunteering.seminarDescription": "Yaygın eğitim yöntemlerini, çevresel değerleri, açık havada öğrenmeyi ve daha demokratik eğitim yaklaşımlarını ele alan bir seminer.",
+  "volunteering.youthpass": "Youthpass belgesini görüntüle (PDF)",
   "volunteering.video": "Videoyu izle",
   "volunteering.quote": "Güzel şeyler,\nbir araya gelince başlar.",
   "contact.label": "İLETİŞİM",
