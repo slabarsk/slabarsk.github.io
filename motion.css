@@ -56,7 +56,7 @@
 .site-header.is-clear .menu-toggle span { background: #fff; }
 .about-portrait > img { height: auto; aspect-ratio: 1; }
 
-@media (min-width: 961px) and (min-aspect-ratio: 1/1) {
+@media (width >= 961px) and (aspect-ratio > 1/1) {
   .intro .hero-actions { margin-top: 20px; }
   .intro .hero-socials {
     position: absolute;
@@ -71,20 +71,25 @@
   .intro .hero-socials a:hover { color: var(--green); }
   .intro .hero-socials a:focus-visible { outline-color: var(--green); }
 }
-@media (max-width: 960px) {
+@media (width < 961px) {
   :root { --header-height: 76px; }
-  .intro-stage { align-items: start; }
 }
-@media (max-width: 960px), (max-aspect-ratio: 1/1) {
-  .intro-stage { min-height: 100svh; }
+@media (width < 961px), (aspect-ratio <= 1/1) {
+  .site-header { background: var(--paper); }
+  .intro-stage { align-items: start; min-height: 100svh; color: var(--ink); }
+  .intro-art { background: var(--paper); }
   .intro .hero-copy { padding-bottom: calc(clamp(11rem, min(78vw, 50svh), 32rem) + 44px); }
   .intro h1 { font-size: clamp(2.4rem, 10vw, 4.5rem); }
+  .intro .name-dot { color: var(--green); }
   .intro .hero-subtitle, .intro .hero-description { max-width: 29rem; }
+  .intro .hero-description, .intro .hero-socials { color: var(--muted); }
+  .intro .hero-socials a:hover { color: var(--green); }
+  .intro .hero-copy :focus-visible { outline-color: var(--green); }
   .intro-video { top: auto; height: clamp(11rem, min(78vw, 50svh), 32rem); object-position: right bottom; }
   .intro-art::after {
     top: auto;
     height: clamp(11rem, min(78vw, 50svh), 32rem);
-    background: linear-gradient(#3a2a1f, transparent 36%);
+    background: linear-gradient(var(--paper), rgb(255 255 255 / 0%) 26%);
   }
 }
 @media (max-width: 700px) { :root { --header-height: 70px; } }

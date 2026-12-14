@@ -8,7 +8,7 @@
   const menu = header.querySelector('.menu-toggle');
   const toggle = intro.querySelector('.motion-toggle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 961px) and (min-aspect-ratio: 1/1)');
+  const desktop = matchMedia('(width >= 961px) and (aspect-ratio > 1/1)');
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   const snapshot = document.createElement('canvas');
@@ -110,7 +110,7 @@
     toggle.hidden = reducedMotion.matches || (fade === 0 && document.activeElement !== toggle);
 
     const clear = breaking ? progress < .22 : bounds.top >= -16;
-    header.classList.toggle('is-clear', clear && menu.getAttribute('aria-expanded') !== 'true');
+    header.classList.toggle('is-clear', desktop.matches && clear && menu.getAttribute('aria-expanded') !== 'true');
     setPlayback(motion && stageVisible && progress === 0 && !document.hidden);
   }
 
