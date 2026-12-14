@@ -19,7 +19,6 @@
   "nav.volunteering": "Gönüllülük",
   "skip": "İçeriğe geç",
   "nav.contact": "Konuşalım",
-  "hero.role": "YAZILIM MÜHENDİSİ",
   "hero.hello": "Merhaba, ben",
   "hero.subtitle": "Özenle tasarlanan arayüzler.\nAnlamlı dijital deneyimler.",
   "hero.description": "Sezgisel web uygulamaları ve yapay zekâ destekli ürünler geliştirmek için tasarımı teknolojiyle buluşturuyorum.",
@@ -30,7 +29,6 @@
   "focus.frontend": "Frontend geliştirme",
   "focus.design": "Kullanıcı odaklı tasarım",
   "focus.ai": "Yapay zekâ ve no-code",
-  "about.caption": "FİKİRDEN DENEYİME",
   "about.label": "HAKKIMDA",
   "about.title1": "Merakla başlar.",
   "about.title2": "Özenle geliştiririm.",
@@ -40,7 +38,7 @@
   "experience.label": "KARİYER",
   "experience.title": "İş deneyimi",
   "experience.intro": "Arayüzden arkasındaki entegrasyonlara kadar faydalı ürünler geliştiriyorum.",
-  "experience.date": "HAZİRAN 2023 — GÜNÜMÜZ",
+  "experience.date": "HAZİRAN 2023 — KASIM 2026",
   "experience.b0": "Müşteri ihtiyaçlarına uygun web uygulamalarının geliştirilmesi ve özelleştirilmesi.",
   "experience.b1": "Daha iyi kullanıcı deneyimleri için arayüz tasarımının ve kullanılabilirliğin iyileştirilmesi.",
   "experience.b2": "Veritabanı yapılandırması, API bağlantıları ve dış servis entegrasyonları.",
@@ -50,7 +48,6 @@
   "education.title": "Eğitim",
   "education.degree0": "Yazılım Mühendisliği Lisans",
   "education.uni0": "Yaşar Üniversitesi",
-  "education.yasarStatus": "Devam ediyor",
   "education.degree1": "Bilgisayar Programcılığı Ön Lisans",
   "education.uni1": "Atatürk Üniversitesi",
   "skills.label": "ARAÇLARIM",
@@ -58,7 +55,10 @@
   "skills.intro": "Fikirleri hayata geçirirken kullandığım araçlar.",
   "skills.group0": "Frontend ve mobil",
   "skills.group1": "Tasarım ve no-code",
-  "skills.group2": "Araçlar ve çalışma biçimi",
+  "skills.group2": "Bulut ve araçlar",
+  "skills.group3": "Backend ve veritabanı",
+  "skills.group4": "Yapay zekâ ve otomasyon",
+  "skills.group5": "Oyun ve 3D",
   "certificates.label": "ÖĞRENMEYE DEVAM",
   "certificates.title": "Sertifikalar",
   "certificates.name0": "Hi-Kod: Oyun Geliştirme",
@@ -89,6 +89,24 @@
   "projects.category6": "İŞ YÖNETİMİ",
   "projects.description6": "Hırdavat işletmeleri için satış, stok, sipariş, cari hesap ve katalog süreçlerini masaüstü ve mobilde bir araya getiren iş yönetimi yazılımı.",
   "projects.preview6": "Hırdavatçı AI önizlemesini büyüt",
+  "projects.category8": "KURUMSAL WEB SİTELERİ",
+  "projects.title8": "Hırdavat ve Kaynak Siteleri",
+  "projects.description8": "Hırdavat ve kaynak firmaları için dört web sitesi: ürün katalogları, teklif alma ve test edilmiş ikinci el makineler.",
+  "projects.preview8": "Hırdavat sitelerinin önizlemesini büyüt",
+  "projects.mobileTitle": "Mobil uygulama geliştirme",
+  "projects.mobileIntro": "Kişisel projelerim.",
+  "projects.pier10.preview": "Pier 10 önizlemesini büyüt",
+  "projects.pier10.category": "MOBİL OYUN",
+  "projects.pier10.description": "Kurumuş bir deniz yatağında geçen birinci şahıs gözlem oyunu: her iskelede tuhaflığı fark edip doğru kapıyı seçiyorsun. Unity ile geliştirme aşamasında.",
+  "projects.appearoffline.preview": "Appear Offline önizlemesini büyüt",
+  "projects.appearoffline.category": "MOBİL OYUN",
+  "projects.appearoffline.description": "Bir gece sohbeti oyunu: arkadaşlarınla yazışırken annen baban kapıya gelmeden ekranı kapatman gerekiyor. iOS ve Android için.",
+  "projects.eventmap.preview": "Event Map önizlemesini büyüt",
+  "projects.eventmap.category": "MOBİL UYGULAMA",
+  "projects.eventmap.description": "İzmir’deki etkinlikleri her gün web’den toplayıp tarih, mekân ve fiyat bilgisiyle haritada gösteren uygulama. Flutter, Supabase ve yapay zekâ ile geliştirildi.",
+  "projects.category7": "YAPAY ZEKÂ SATIŞ ASİSTANI",
+  "projects.description7": "Ziyaretçilerinle konuşarak ürün öneren, soruları yanıtlayan ve sepete ekleyen yapay zekâ satış temsilcisi. Kodsuz.ai altyapısıyla çalışıyor.",
+  "projects.preview7": "Reyon AI önizlemesini aç",
   "volunteering.label": "EKRANIN ÖTESİNDE",
   "volunteering.title": "Birlikte fayda üretmek.",
   "volunteering.intro": "Bildiklerimi paylaşmak, başkalarından öğrenmek ve topluluklara katkı sunmak.",
@@ -96,7 +114,6 @@
   "volunteering.pi": "Pi Gençlik Derneği",
   "volunteering.role": "Pixel ve Web Ekibi Üyesi",
   "volunteering.piDescription": "Pixel ekibiyle etkinlikler düzenliyor; derneğin ve diğer gençlik derneklerinin web sitelerini yönetmek için WebMaster ekibine katkı sunuyorum.",
-  "volunteering.youthpass": "Youthpass belgesini gör",
   "volunteering.seminar": "EĞİTİM VE TOPLULUK",
   "volunteering.seminarDescription": "Yaygın eğitim yöntemlerini, çevresel değerleri, açık havada öğrenmeyi ve daha demokratik eğitim yaklaşımlarını ele alan bir seminer.",
   "volunteering.video": "Videoyu izle",
@@ -114,10 +131,13 @@
   "form.submit": "Birlikte konuşalım",
   "form.note": "E-posta uygulamanızda bir taslak açar. Kontrol edip oradan gönderebilirsiniz.",
   "footer.top": "Başa dön",
+  "mini.greeting": "Aklınızda bir şey mi var? Ben buradayım.",
+  "mini.email": "Bana e-posta gönder",
+  "mini.label": "Mini Sıla. Yürütmek için sağ ve sol ok tuşlarını kullanın veya etkileşim için düğmeye basın.",
+  "mini.close": "Mini Sıla’yı gizle",
   "nav.label": "Ana menü",
   "menu.open": "Menüyü aç",
   "menu.close": "Menüyü kapat",
-  "about.image": "Yazılım geliştirme çalışma ortamı",
   "volunteering.piImage": "Pi Gençlik topluluk buluşması",
   "volunteering.seminarImage": "IS YOUR SCHOOL G.O.D.? seminerinin katılımcıları",
   "volunteering.workshopImage": "Topluluk atölyesi",
@@ -126,6 +146,7 @@
   "form.subjectPlaceholder": "Bir proje, bir fikir, bir fırsat…",
   "form.messagePlaceholder": "Biraz daha anlatın…",
   "preview.close": "Önizlemeyi kapat",
+  "preview.watch": "YouTube’da izle",
   "contact.copied": "E-posta adresi kopyalandı.",
   "contact.copyFailed": "Kopyalama kullanılamıyor. Yukarıdaki e-posta adresini seçip kopyalayabilirsiniz.",
   "form.ready": "E-posta taslağınız açılıyor. Uygulama açılmazsa soldaki e-posta bağlantısını kullanabilirsiniz.",
@@ -138,6 +159,8 @@
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('.main-nav');
   const preview = document.querySelector('.preview-dialog');
+  const previewImage = preview.querySelector('.preview-image');
+  const previewWatch = preview.querySelector('.preview-watch');
   const copyStatus = document.querySelector('.copy-status');
   const formStatus = document.querySelector('.form-status');
   const translatedNodes = document.querySelectorAll('[data-i18n]');
@@ -181,12 +204,12 @@
     const card = activeProject.closest('.project-card');
     document.getElementById('preview-title').textContent = card.querySelector('h3').textContent;
     preview.querySelector('.preview-description').textContent = card.querySelector('p').textContent;
+    previewWatch.hidden = activeProject.dataset.preview !== 'reyonai';
   }
 
   function applyLanguage(next) {
     language = next === 'tr' ? 'tr' : 'en';
     root.lang = language;
-    root.dataset.lang = language;
     translatedNodes.forEach(node => { node.textContent = translate(node.dataset.i18n); });
     translatedAttributes.forEach(([key, attribute]) => {
       document.querySelectorAll(`[${key}]`).forEach(node => {
@@ -249,9 +272,9 @@
       activeProject = button;
       lastPreviewTrigger = button;
       const source = button.querySelector('img');
-      const target = preview.querySelector('.preview-image');
-      target.src = source.src;
-      target.alt = source.alt;
+      previewImage.src = source.src;
+      previewImage.alt = source.alt;
+      previewImage.hidden = false;
       updatePreview();
       preview.showModal();
       document.body.classList.add('preview-open');
@@ -266,6 +289,8 @@
   preview.addEventListener('close', () => {
     document.body.classList.remove('preview-open');
     activeProject = null;
+    previewImage.hidden = true;
+    previewImage.removeAttribute('src');
     lastPreviewTrigger?.focus({ preventScroll: true });
   });
 
