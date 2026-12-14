@@ -9,6 +9,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
   const { signal } = listeners;
+  const appearanceInterval = 3 * 60 * 1000;
+  const appearanceDuration = 30 * 1000;
 
   const row = (index, ...columns) => columns.map(column => [column, index]);
   const idle = row(0, 0, 1, 2, 3, 4, 5);
@@ -33,6 +35,9 @@
   let animation = { frames: idle, fps: 3, started: 0 };
   let frameTimeout = 0;
   let visibilityFrame = 0;
+  let visibilityTimeout = 0;
+  let nextAppearanceAt = 0;
+  let hideAt = 0;
   let nextActionAt = Infinity;
   let gesture = 0;
   let habit = 0;
@@ -153,26 +158,40 @@
     if (!mini.hidden) draw(idle[0]);
   }
 
+  function hideMini() {
+    if (mini.hidden) return;
+    if (mini.contains(document.activeElement)) document.querySelector('main').focus({ preventScroll: true });
+    mini.hidden = true;
+    drag = undefined;
+    stopMotion();
+    closeGreeting();
+  }
+
   function refresh() {
     visibilityFrame = 0;
-    // Reveal the sprite once the page content starts entering below the hero.
-    const show = intro.getBoundingClientRect().bottom < innerHeight * .9;
-    if (!show || document.hidden) {
-      if (!show && !mini.hidden) {
-        if (mini.contains(document.activeElement)) document.querySelector('main').focus({ preventScroll: true });
-        mini.hidden = true;
-      }
-      stopMotion();
-      closeGreeting();
+    clearTimeout(visibilityTimeout);
+    const belowHero = intro.getBoundingClientRect().bottom < innerHeight * .9;
+    if (!belowHero || document.hidden) {
+      hideMini();
       return;
     }
 
-    const entering = mini.hidden;
-    if (entering || viewport !== document.documentElement.clientWidth) {
+    const now = performance.now();
+    if (!mini.hidden && now >= hideAt) hideMini();
+    if (mini.hidden && now >= nextAppearanceAt) {
+      nextAppearanceAt = now + appearanceInterval;
+      hideAt = now + appearanceDuration;
       mini.hidden = false;
       measure();
+      sayHello(now);
     }
-    if (entering) sayHello(performance.now());
+
+    // Keep the recurrence measured from the start of each appearance.
+    const deadline = mini.hidden ? nextAppearanceAt : hideAt;
+    visibilityTimeout = setTimeout(scheduleRefresh, Math.ceil(deadline - now));
+    if (mini.hidden) return;
+
+    if (viewport !== document.documentElement.clientWidth) measure();
     if (reducedMotion.matches) stopMotion();
     else if (!frameTimeout) tick();
   }
@@ -260,6 +279,7 @@
     closeGreeting();
     stopMotion();
     cancelAnimationFrame(visibilityFrame);
+    clearTimeout(visibilityTimeout);
     mini.remove();
     if (restoreFocus) document.querySelector('main').focus({ preventScroll: true });
   }, { signal });
@@ -267,6 +287,9 @@
   addEventListener('scroll', scheduleRefresh, { passive: true, signal });
   addEventListener('resize', scheduleRefresh, { signal });
   reducedMotion.addEventListener('change', scheduleRefresh, { signal });
-  document.addEventListener('visibilitychange', scheduleRefresh, { signal });
+  document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(visibilityFrame);
+    refresh();
+  }, { signal });
   refresh();
 })();
