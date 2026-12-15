@@ -16,14 +16,15 @@ function contactMail(data, sender) {
     <div style="max-width:560px;margin:auto;background:white;border:1px solid #dedbd6;border-radius:12px;overflow:hidden">
       <div style="background:#302b42;color:white;padding:18px 24px"><strong>${siteName}</strong><br>
         <span style="color:#e1dcea;font-size:14px">slabarsk.github.io · İletişim formu</span></div>
-      <div style="padding:24px;overflow-wrap:anywhere"><h1 style="margin:0 0 12px;font-size:22px">${escapeHtml(subject)}</h1>
-        <p style="margin:0;color:#55505e">${escapeHtml(name)} &lt;${escapeHtml(data.email)}&gt;</p>
-        <div style="margin-top:20px;border-top:1px solid #dedbd6;padding-top:20px">${escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>')}</div>
+      <div style="padding:24px;overflow-wrap:anywhere"><strong>Konu</strong><h1 style="margin:0 0 16px;font-size:22px">${escapeHtml(subject)}</h1>
+        <p style="margin:0;color:#55505e"><strong>Gönderen</strong><br>${escapeHtml(name)}</p>
+        <p style="margin:12px 0 0;color:#55505e"><strong>E-posta adresi</strong><br>${escapeHtml(data.email)}</p>
+        <div style="margin-top:20px;border-top:1px solid #dedbd6;padding-top:20px"><strong>Mesaj</strong><br>${escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>')}</div>
       </div></div></body></html>`;
   return {
     from: `${siteName} <${mailbox}>`, reply_to: data.email,
     subject: `[${siteName}] ${subject}`,
-    text: [siteName, siteOrigin + ' · İletişim formu', '', subject, `${name} <${data.email}>`, '', message].join('\n'),
+    text: [siteName, siteOrigin + ' · İletişim formu', '', `Konu: ${subject}`, `Gönderen: ${name}`, `E-posta adresi: ${data.email}`, '', 'Mesaj:', message].join('\n'),
     html
   };
 }
