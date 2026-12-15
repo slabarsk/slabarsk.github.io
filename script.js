@@ -168,6 +168,13 @@
   const previewWatch = preview.querySelector('.preview-watch');
   const copyStatus = document.querySelector('.copy-status');
   const formStatus = document.querySelector('.form-status');
+  const form = document.querySelector('.contact-form');
+  const fields = form.querySelector('.contact-fields');
+  const validation = document.createElement('p');
+  validation.className = 'field-error';
+  validation.id = 'contact-field-error';
+  let invalidField = null;
+  let statusKey = '';
   const translatedNodes = document.querySelectorAll('[data-i18n]');
   const translatedAttributes = [
     ['data-i18n-aria', 'aria-label'],
@@ -231,7 +238,8 @@
     document.querySelector('meta[property="og:description"]').content = translate('meta.description');
     document.querySelector('.contact-links a').href = 'mailto:silabarisik@gmail.com?subject=' + encodeURIComponent(language === 'tr' ? 'CV talebi' : 'CV request');
     copyStatus.textContent = '';
-    formStatus.textContent = '';
+    showStatus(statusKey);
+    if (invalidField) validation.textContent = validationMessage(invalidField);
     setMenu(false);
     updatePreview();
     try { localStorage.setItem('sb.lang', language); } catch { /* Storage is optional. */ }
@@ -310,44 +318,76 @@
     }
   });
 
-  document.querySelector('.contact-form').hidden = false;
-  document.querySelector('.contact-form').addEventListener('submit', async event => {
+  function showStatus(key) {
+    statusKey = key;
+    formStatus.textContent = key ? translate(key) : '';
+  }
+
+  function validationMessage(field) {
+    if (!field.value.trim()) return language === 'tr' ? 'Lütfen bu alanı doldurun.' : 'Please fill out this field.';
+    if (field.name === 'email' && (field.validity.typeMismatch || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(field.value))) {
+      return language === 'tr' ? 'Geçerli bir e-posta adresi girin.' : 'Enter a valid email address.';
+    }
+    return '';
+  }
+
+  function clearValidation() {
+    if (!invalidField) return;
+    invalidField.removeAttribute('aria-invalid');
+    invalidField.removeAttribute('aria-describedby');
+    validation.remove();
+    invalidField = null;
+  }
+
+  form.hidden = false;
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const name = data.get('name').trim();
-    const email = data.get('email').trim();
-    const subject = data.get('subject').trim();
-    const message = data.get('message').trim();
-    if (!name || !subject || !message) {
-      const field = !name ? form.elements.name : !subject ? form.elements.subject : form.elements.message;
-      field.setCustomValidity(language === 'tr' ? 'Lütfen bu alanı doldurun.' : 'Please fill out this field.');
-      field.reportValidity();
+    if (fields.inert) return;
+    clearValidation();
+    for (const field of fields.querySelectorAll('input, textarea')) {
+      const error = validationMessage(field);
+      if (!error) continue;
+      invalidField = field;
+      validation.textContent = error;
+      field.after(validation);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', validation.id);
+      field.focus();
       return;
     }
+    const data = new FormData(form);
+    const payload = Object.fromEntries([...data].map(([key, value]) => [key, value.trim()]));
     const button = form.querySelector('button[type="submit"]');
     if (button.disabled) return;
     button.disabled = true;
-    formStatus.textContent = translate('form.sending');
+    showStatus('form.sending');
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message })
+        body: JSON.stringify(payload)
       });
       if (response.status !== 204) throw new Error('Send failed');
       if ([...data].every(([key, value]) => form.elements[key].value === value)) form.reset();
-      formStatus.textContent = translate('form.sent');
+      fields.inert = true;
+      form.classList.add('is-confirmed');
+      showStatus('form.sent');
+      await new Promise(resolve => setTimeout(resolve, 2600));
+      form.classList.remove('is-confirmed');
+      form.classList.add('is-returning');
+      await new Promise(resolve => setTimeout(resolve, 750));
+      form.classList.remove('is-returning');
+      fields.inert = false;
+      showStatus('');
     } catch {
-      formStatus.textContent = translate('form.error');
+      showStatus('form.error');
     } finally {
       button.disabled = false;
     }
   });
-  document.querySelector('.contact-form').addEventListener('input', event => {
-    event.target.setCustomValidity('');
-    formStatus.textContent = '';
+  form.addEventListener('input', event => {
+    if (event.target === invalidField) clearValidation();
+    if (statusKey === 'form.error') showStatus('');
   });
 
   const sections = [...document.querySelectorAll('main section[id]')];

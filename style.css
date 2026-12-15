@@ -348,3 +348,26 @@ h1 { font-size: clamp(56px, 5.5vw, 78px); letter-spacing: -.055em; font-weight: 
   .contact-email { margin-top: 10px; }
   .site-footer { min-height: 60px; }
 }
+
+.contact-form { position: relative; }
+.contact-fields { transition: opacity .55s ease; }
+.contact-confirmation {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center;
+  gap: 14px; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  color: #e6efdd; font-size: clamp(20px, 3vw, 32px); text-align: center;
+}
+.confirmation-tick {
+  display: grid; place-items: center; width: 58px; height: 58px;
+  border-radius: 50%; background: #e6efdd; color: #253e33; font-size: 32px;
+}
+.is-confirmed .contact-fields { opacity: 0; transition-duration: .18s; }
+.is-confirmed .contact-confirmation { opacity: 1; transition-delay: .12s; }
+.is-returning .contact-fields { transition-delay: .2s; }
+.contact-form:is(.is-confirmed, .is-returning) .form-status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.field-error { margin-top: 6px; color: #ffd8bb; font-size: 14px; }
+.contact-fields [aria-invalid="true"] { border-color: #ffd8bb; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-form .contact-fields, .contact-form .contact-confirmation { transition: none; }
+}
