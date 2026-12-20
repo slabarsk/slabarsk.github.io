@@ -44,7 +44,7 @@
 
   function stroke() {
     if (purring) return;
-    if (!purr.src) purr.src = 'assets/intro/desk.mp4?v=2';
+    if (!purr.src) purr.src = 'assets/intro/purr.m4a';
     if (!audio && window.AudioContext) {
       audio = new AudioContext();
       gain = audio.createGain();
@@ -105,7 +105,12 @@
       video.pause();
       return;
     }
-    if (!video.hasAttribute('src')) video.src = 'assets/intro/desk.mp4?v=2';
+    // Pick once so rotating or resizing never downloads a second rendition.
+    if (!video.hasAttribute('src')) {
+      const mobile = matchMedia('(max-width: 960px), (pointer: coarse)').matches;
+      const limited = navigator.connection?.saveData || ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType);
+      video.src = mobile || limited ? 'assets/intro/desk-1080.mp4' : 'assets/intro/desk-4k.mp4';
+    }
     video.play().catch(() => { playing = false; });
   }
 
@@ -164,7 +169,7 @@
 
     const clear = pin ? progress < .77 : bounds.bottom > header.offsetHeight;
     header.classList.toggle('is-clear', desktop.matches && clear && menu.getAttribute('aria-expanded') !== 'true');
-    setPlayback(motion && stageVisible && (!breaking || progress < 1) && !document.hidden);
+    setPlayback(document.readyState === 'complete' && motion && stageVisible && (!breaking || progress < 1) && !document.hidden);
   }
 
   function schedule() {
@@ -174,6 +179,7 @@
   }
 
   new MutationObserver(schedule).observe(menu, { attributeFilter: ['aria-expanded'] });
+  addEventListener('load', schedule, { once: true });
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', () => {
     pixels = null;
