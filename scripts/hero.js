@@ -23,16 +23,10 @@
   let lastProgress = -1;
   const clamp = value => Math.min(1, Math.max(0, value));
 
-  const sound = intro.querySelector('.intro-sound');
   let audio;
   let gain;
   let level = .75;
-
-  function updateLabel() {
-    sound.setAttribute('aria-label', document.documentElement.lang.startsWith('tr') ? 'Video sesi' : 'Video sound');
-  }
-  updateLabel();
-  new MutationObserver(updateLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
+  let attempt = 0;
 
   function setLevel(value) {
     level = value;
@@ -40,22 +34,36 @@
     else video.volume = value;
   }
 
-  sound.addEventListener('click', () => {
-    if (video.muted) {
-      // Web Audio also supports fading on devices with fixed media volume.
-      if (!audio && window.AudioContext) {
-        audio = new AudioContext();
-        gain = audio.createGain();
-        gain.gain.value = level;
-        audio.createMediaElementSource(video).connect(gain).connect(audio.destination);
-        video.volume = 1;
+  function startVideo() {
+    const id = ++attempt;
+    video.play().catch(error => {
+      if (id !== attempt || !playing) return;
+      if (error.name === 'NotAllowedError' && !video.muted) {
+        video.muted = true;
+        startVideo();
+      } else {
+        playing = false;
       }
-      audio?.resume();
-      video.play().then(() => { playing = true; }).catch(() => { playing = false; });
+    });
+  }
+
+  function enableSound(event) {
+    if (!event.isTrusted || !playing || !level) return;
+    // Some mobile browsers ignore volume changes on the media element.
+    if (!audio && window.AudioContext && Math.abs(video.volume - level) > .001) {
+      audio = new AudioContext();
+      gain = audio.createGain();
+      gain.gain.value = level;
+      audio.createMediaElementSource(video).connect(gain).connect(audio.destination);
+      audio.resume();
     }
-    video.muted = !video.muted;
-    sound.setAttribute('aria-pressed', String(!video.muted));
-  });
+    if (video.muted) {
+      video.muted = false;
+      startVideo();
+    }
+  }
+  document.addEventListener('click', enableSound, true);
+  document.addEventListener('keydown', enableSound, true);
 
   function setPlayback(shouldPlay) {
     if (shouldPlay === playing) return;
@@ -65,7 +73,7 @@
       return;
     }
     if (!video.hasAttribute('src')) video.src = 'assets/intro/desk.mp4?v=2';
-    video.play().catch(() => { playing = false; });
+    startVideo();
   }
 
   function dissolve(progress) {
@@ -101,8 +109,6 @@
     const visibility = 1 - scroll * scroll * (3 - 2 * scroll);
     setLevel(.75 * visibility);
     art.style.opacity = motion ? visibility : 1;
-    sound.hidden = !motion || visibility < .05;
-    sound.style.opacity = visibility;
     const stageVisible = stage.getBoundingClientRect().bottom > 0 && bounds.top < innerHeight;
     const breaking = pin && progress > 0 && !stage.querySelector(':focus-visible');
     intro.classList.toggle('is-breaking', breaking);
