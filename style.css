@@ -125,9 +125,17 @@ h1 { font-size: clamp(56px, 5.5vw, 78px); letter-spacing: -.055em; font-weight: 
 .projects-section { background: #edf0e9; }
 .projects-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 46px 28px; }
 .project-card { min-width: 0; }
-.project-store { display: inline-block; margin-top: 16px; border-radius: 8px; }
-.project-store img { display: block; height: 46px; width: auto; }
-html:lang(tr) .project-store [lang=en], html:lang(en) .project-store [lang=tr] { display: none; }
+.project-card:has(.project-stores) { display: flex; flex-direction: column; }
+.project-stores { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; }
+.project-store, .store-soon { width: min(47%, 138px); }
+.project-store { border-radius: 8px; }
+.project-store img { display: block; width: 100%; }
+.store-soon {
+  aspect-ratio: 378 / 117;
+  background: url("assets/portfolio/stores-soon.png") 70% 16.41% / 112.17% auto no-repeat;
+}
+.store-soon.play { background-position-y: 83.59%; }
+
 .projects-subhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin: 72px 0 30px; padding-top: 34px; border-top: 1px solid var(--line); }
 .projects-subhead h3 { font-size: 28px; }
 .projects-subhead p { font-size: 13px; color: var(--muted); }
