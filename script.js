@@ -100,7 +100,6 @@
   "projects.pier10.category": "MOBİL OYUN",
   "projects.pier10.description": "Kurumuş bir deniz yatağında geçen birinci şahıs gözlem oyunu: her iskelede tuhaflığı fark edip doğru kapıyı seçiyorsun. Unity ile geliştirme aşamasında.",
   "projects.appearoffline.preview": "Appear Offline önizlemesini büyüt",
-  "projects.appearoffline.store": "App Store’da Gör",
   "projects.appearoffline.category": "MOBİL OYUN",
   "projects.appearoffline.description": "Bir gece sohbeti oyunu: arkadaşlarınla yazışırken annen baban kapıya gelmeden ekranı kapatman gerekiyor. iOS ve Android için.",
   "projects.eventmap.preview": "Event Map önizlemesini büyüt",
