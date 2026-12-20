@@ -23,6 +23,40 @@
   let lastProgress = -1;
   const clamp = value => Math.min(1, Math.max(0, value));
 
+  const sound = intro.querySelector('.intro-sound');
+  let audio;
+  let gain;
+  let level = .75;
+
+  function updateLabel() {
+    sound.setAttribute('aria-label', document.documentElement.lang.startsWith('tr') ? 'Video sesi' : 'Video sound');
+  }
+  updateLabel();
+  new MutationObserver(updateLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
+
+  function setLevel(value) {
+    level = value;
+    if (gain) gain.gain.setTargetAtTime(value, audio.currentTime, .04);
+    else video.volume = value;
+  }
+
+  sound.addEventListener('click', () => {
+    if (video.muted) {
+      // Web Audio also supports fading on devices with fixed media volume.
+      if (!audio && window.AudioContext) {
+        audio = new AudioContext();
+        gain = audio.createGain();
+        gain.gain.value = level;
+        audio.createMediaElementSource(video).connect(gain).connect(audio.destination);
+        video.volume = 1;
+      }
+      audio?.resume();
+      video.play().then(() => { playing = true; }).catch(() => { playing = false; });
+    }
+    video.muted = !video.muted;
+    sound.setAttribute('aria-pressed', String(!video.muted));
+  });
+
   function setPlayback(shouldPlay) {
     if (shouldPlay === playing) return;
     playing = shouldPlay;
@@ -30,7 +64,7 @@
       video.pause();
       return;
     }
-    if (!video.hasAttribute('src')) video.src = 'assets/intro/desk.mp4';
+    if (!video.hasAttribute('src')) video.src = 'assets/intro/desk.mp4?v=2';
     video.play().catch(() => { playing = false; });
   }
 
@@ -62,6 +96,13 @@
     intro.classList.toggle('is-pinned', pin);
     const bounds = intro.getBoundingClientRect();
     const progress = pin ? clamp(-bounds.top / (bounds.height - stage.offsetHeight)) : 0;
+    const rect = art.getBoundingClientRect();
+    const scroll = pin ? progress : clamp(-rect.top / Math.max(1, rect.height));
+    const visibility = 1 - scroll * scroll * (3 - 2 * scroll);
+    setLevel(.75 * visibility);
+    art.style.opacity = motion ? visibility : 1;
+    sound.hidden = !motion || visibility < .05;
+    sound.style.opacity = visibility;
     const stageVisible = stage.getBoundingClientRect().bottom > 0 && bounds.top < innerHeight;
     const breaking = pin && progress > 0 && !stage.querySelector(':focus-visible');
     intro.classList.toggle('is-breaking', breaking);

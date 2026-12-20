@@ -199,3 +199,20 @@
   .intro .hero-description { color: var(--muted); }
   .intro-art, .mini { display: none !important; }
 }
+
+.intro-sound {
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  bottom: 20px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+  background: rgb(25 17 12 / 68%);
+  color: white;
+  cursor: pointer;
+}
+.intro-sound svg { display: block; margin: auto; }
+.intro-sound[aria-pressed="false"] .audible,
+.intro-sound[aria-pressed="true"] .silent { display: none; }
