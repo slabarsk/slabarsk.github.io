@@ -23,47 +23,80 @@
   let lastProgress = -1;
   const clamp = value => Math.min(1, Math.max(0, value));
 
-  let audio;
-  let gain;
-  let level = .75;
-  let attempt = 0;
+  const pet = intro.querySelector('.pet-cats');
+  const purr = new Audio();
+  purr.loop = true;
+  let audio, gain, drag;
+  let purring = false;
+  let startY = 0;
+  let fadeStart;
 
   function setLevel(value) {
-    level = value;
     if (gain) gain.gain.setTargetAtTime(value, audio.currentTime, .04);
-    else video.volume = value;
+    else purr.volume = value;
   }
 
-  function startVideo() {
-    const id = ++attempt;
-    video.play().catch(error => {
-      if (id !== attempt || !playing) return;
-      if (error.name === 'NotAllowedError' && !video.muted) {
-        video.muted = true;
-        startVideo();
-      } else {
-        playing = false;
-      }
-    });
+  function stopPurr() {
+    purring = false;
+    pet.classList.remove('is-purring');
+    purr.pause();
   }
 
-  function enableSound(event) {
-    if (!event.isTrusted || !playing || !level) return;
-    // Some mobile browsers ignore volume changes on the media element.
-    if (!audio && window.AudioContext && Math.abs(video.volume - level) > .001) {
+  function stroke() {
+    if (purring) return;
+    if (!purr.src) purr.src = 'assets/intro/desk.mp4?v=2';
+    if (!audio && window.AudioContext) {
       audio = new AudioContext();
       gain = audio.createGain();
-      gain.gain.value = level;
-      audio.createMediaElementSource(video).connect(gain).connect(audio.destination);
-      audio.resume();
+      audio.createMediaElementSource(purr).connect(gain).connect(audio.destination);
     }
-    if (video.muted) {
-      video.muted = false;
-      startVideo();
-    }
+    audio?.resume();
+    startY = scrollY;
+    fadeStart = undefined;
+    purring = true;
+    pet.classList.add('is-purring');
+    setLevel(.75);
+    purr.play().catch(stopPurr);
   }
-  document.addEventListener('click', enableSound, true);
-  document.addEventListener('keydown', enableSound, true);
+
+  pet.addEventListener('click', stroke);
+  pet.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pet.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX };
+  });
+  pet.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const limit = pet.offsetWidth * .3;
+    pet.style.setProperty('--stroke', Math.max(-limit, Math.min(limit, dx)) + 'px');
+    if (Math.abs(dx) > 8) pet.classList.add('is-stroking');
+  });
+  pet.addEventListener('pointerup', () => {
+    if (pet.classList.contains('is-stroking')) stroke();
+  });
+  pet.addEventListener('lostpointercapture', () => {
+    drag = null;
+    pet.classList.remove('is-stroking');
+    pet.style.removeProperty('--stroke');
+  });
+
+  function positionCats() {
+    // Match the 16:9 video's object-fit: cover and bottom alignment.
+    const w = art.clientWidth;
+    const h = art.clientHeight;
+    const width = Math.max(w, h * 16 / 9);
+    const height = width * 9 / 16;
+    const align = parseFloat(getComputedStyle(video).objectPosition) / 100;
+    const x = width * .61 + (w - width) * align;
+    const y = h - height * .55;
+    pet.style.left = x + 'px';
+    pet.style.top = art.offsetTop + Math.max(66, y) + 'px';
+    pet.style.width = Math.min(width * .23, 260) + 'px';
+    pet.hidden = false;
+  }
+  new ResizeObserver(positionCats).observe(art);
+  positionCats();
 
   function setPlayback(shouldPlay) {
     if (shouldPlay === playing) return;
@@ -73,7 +106,7 @@
       return;
     }
     if (!video.hasAttribute('src')) video.src = 'assets/intro/desk.mp4?v=2';
-    startVideo();
+    video.play().catch(() => { playing = false; });
   }
 
   function dissolve(progress) {
@@ -107,7 +140,15 @@
     const rect = art.getBoundingClientRect();
     const scroll = pin ? progress : clamp(-rect.top / Math.max(1, rect.height));
     const visibility = 1 - scroll * scroll * (3 - 2 * scroll);
-    setLevel(.75 * visibility);
+    if (purring) {
+      if (scrollY > startY + 4) fadeStart ??= performance.now();
+      const remaining = fadeStart === undefined ? 1 : 1 - clamp((performance.now() - fadeStart) / 450);
+      if (fadeStart !== undefined && remaining > 0) schedule();
+      if (!remaining || !visibility || document.hidden) stopPurr();
+      else setLevel(.75 * remaining * visibility);
+    }
+    pet.style.opacity = visibility;
+    pet.inert = visibility < .5;
     art.style.opacity = motion ? visibility : 1;
     const stageVisible = stage.getBoundingClientRect().bottom > 0 && bounds.top < innerHeight;
     const breaking = pin && progress > 0 && !stage.querySelector(':focus-visible');
