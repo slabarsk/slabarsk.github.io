@@ -9,7 +9,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(width >= 961px) and (aspect-ratio > 1/1)');
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext('2d', { willReadFrequently: true });
   const specialties = document.querySelector('.specialties');
   const about = document.querySelector('#about');
   const pageColor = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();

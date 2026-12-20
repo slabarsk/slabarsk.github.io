@@ -130,9 +130,28 @@ h1 { font-size: clamp(56px, 5.5vw, 78px); letter-spacing: -.055em; font-weight: 
 .project-store, .store-soon { width: min(47%, 120px); aspect-ratio: 3 / 1; border-radius: 7px; }
 .project-store img { display: block; width: 100%; height: 100%; }
 .store-soon {
-  background: url("assets/portfolio/stores-soon.png") 70% 16.41% / 112.17% 266.667% no-repeat;
+  position: relative;
+  overflow: hidden;
+  background: url("assets/portfolio/app-store-en.svg") center / contain no-repeat;
 }
-.store-soon.play { background-position-y: 83.59%; }
+.store-soon.play {
+  /* Exclude the transparent margins around the Google Play artwork. */
+  background-image: url("assets/portfolio/google-play-en.png");
+  background-size: 114.5% 149%;
+}
+.store-soon::after {
+  content: "Coming Soon";
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  width: 100%;
+  transform: translate(-50%, -50%) rotate(-26deg);
+  background: #ed7927;
+  color: white;
+  font: 700 9px/13px system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .projects-subhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin: 72px 0 30px; padding-top: 34px; border-top: 1px solid var(--line); }
 .projects-subhead h3 { font-size: 28px; }
